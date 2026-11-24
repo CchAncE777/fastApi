@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>404 — Vinyl Room</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', serif;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(212,165,116,0.1), transparent 60%),
+      linear-gradient(135deg, #1a0f08 0%, #2d1810 50%, #1a0f08 100%);
+    min-height: 100vh;
+    color: #e8d5b7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+  }
+  .container {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .vinyl {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    margin: 0 auto 40px;
+    background:
+      radial-gradient(circle, #d4a574 10%, transparent 11%),
+      radial-gradient(circle, #2a1810 16%, transparent 17%),
+      repeating-radial-gradient(circle, #0a0604 0px, #0a0604 1px, #1a0f08 1px, #1a0f08 3px);
+    box-shadow:
+      0 0 60px rgba(0,0,0,0.8),
+      inset 0 0 30px rgba(0,0,0,0.5);
+    position: relative;
+    animation: wobble 4s ease-in-out infinite;
+  }
+  .vinyl::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b5a2b, #d4a574);
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vinyl::after {
+    content: '404';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    color: #1a0f08;
+    font-weight: bold;
+    letter-spacing: 2px;
+    z-index: 1;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  .tonearm {
+    position: absolute;
+    top: -30px;
+    right: -60px;
+    width: 180px;
+    height: 8px;
+    background: linear-gradient(90deg, #8b7355, #d4a574);
+    transform-origin: right center;
+    transform: rotate(-35deg);
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+  .tonearm::after {
+    content: '';
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    width: 28px; height: 28px;
+    background: radial-gradient(circle, #d4a574, #8b5a2b);
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(212,165,116,0.5);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 48px;
+    color: #d4a574;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+  }
+  .sub {
+    font-size: 14px;
+    color: #8b7355;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  p {
+    color: #c8b090;
+    font-size: 17px;
+    max-width: 500px;
+    margin: 0 auto 35px;
+    font-style: italic;
+    line-height: 1.7;
+  }
+  a {
+    display: inline-block;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #8b5a2b, #d4a574);
+    color: #1a0f08;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(212,165,116,0.3);
+  }
+
+  .scratches {
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(45deg, transparent 0, transparent 100px, rgba(212,165,116,0.02) 100px, rgba(212,165,116,0.02) 101px);
+    pointer-events: none;
+    z-index: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="scratches"></div>
+  <div class="container">
+    <div class="vinyl">
+      <div class="tonearm"></div>
+    </div>
+    <h1>Тишина на пластинке</h1>
+    <div class="sub">· error 404 ·</div>
+    <p>Похоже, игла попала на пустую дорожку. Эта страница не существует — возможно, она была удалена или перемещена.</p>
+    <a href="index.html">Вернуться на главную</a>
+  </div>
+</body>
+</html>

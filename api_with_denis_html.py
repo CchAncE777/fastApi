@@ -1,6 +1,5 @@
 #  python -m uvicorn api_with_denis_html:app --reload --ssl-keyfile=key.pem --ssl-certfile=cert.pem
 
-
 from datetime import datetime
 
 from fastapi import FastAPI, Form, Request, File, UploadFile
