@@ -175,7 +175,7 @@
     <div class="divider"><span>или</span></div>
 
     <div class="switch">
-      Нет аккаунта? <a href="register.html">Создать</a>
+      Нет аккаунта? <a href="register">Создать</a>
     </div>
   </div>
 
@@ -187,7 +187,7 @@
     const users = JSON.parse(localStorage.getItem('users') || '{}');
     if (users[u] && users[u].password === p) {
       localStorage.setItem('currentUser', JSON.stringify({ username: u, role: users[u].role }));
-      window.location.href = 'index.html';
+      window.location.href = 'main';
     } else {
       document.getElementById('error').style.display = 'block';
     }

@@ -186,8 +186,8 @@
   <header>
     <div class="logo">Vinyl Room</div>
     <nav>
-      <a href="index.html">Главная</a>
-      <a href="profile.html">Профиль</a>
+      <a href="main">Главная</a>
+      <a href="home">Профиль</a>
       <a href="#" onclick="logout()">Выйти</a>
     </nav>
   </header>
@@ -201,7 +201,7 @@
       <div class="denied">
         <h2>Доступ закрыт</h2>
         <p>Эта страница доступна только администраторам.</p>
-        <p style="margin-top:20px;"><a href="index.html">← Вернуться на главную</a></p>
+        <p style="margin-top:20px;"><a href="main">← Вернуться на главную</a></p>
       </div>
     `;
   } else {
@@ -210,7 +210,7 @@
 
   function logout() {
     localStorage.removeItem('currentUser');
-    window.location.href = 'login.html';
+    window.location.href = 'login';
   }
 
   let editingId = null;

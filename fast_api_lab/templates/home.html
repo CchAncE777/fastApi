@@ -189,8 +189,8 @@
   <header>
     <div class="logo">Vinyl Room</div>
     <nav>
-      <a href="index.html">Главная</a>
-      <a href="profile.html">Профиль</a>
+      <a href="main">Главная</a>
+      <a href="home">Профиль</a>
       <a href="#" onclick="logout()">Выйти</a>
     </nav>
   </header>
@@ -200,14 +200,14 @@
 <script>
   const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
   if (!user) {
-    window.location.href = 'login.html';
+    window.location.href = 'login';
   } else {
     renderProfile();
   }
 
   function logout() {
     localStorage.removeItem('currentUser');
-    window.location.href = 'login.html';
+    window.location.href = 'login';
   }
 
   function renderProfile() {
@@ -260,8 +260,8 @@
         </div>
 
         <div class="actions">
-          <a href="index.html" class="btn btn-secondary">На главную</a>
-          ${user.role === 'admin' ? '<a href="edit.html" class="btn btn-primary">К публикациям</a>' : ''}
+          <a href="main" class="btn btn-secondary">На главную</a>
+          ${user.role === 'admin' ? '<a href="news_music" class="btn btn-primary">К публикациям</a>' : ''}
         </div>
       </div>
     `;

@@ -162,7 +162,7 @@
     </form>
 
     <div class="switch">
-      Уже есть аккаунт? <a href="login.html">Войти</a>
+      Уже есть аккаунт? <a href="login">Войти</a>
     </div>
   </div>
 
@@ -189,7 +189,7 @@
     users[u] = { password: p, displayName: d, role: r, joined: new Date().toLocaleDateString('ru-RU') };
     localStorage.setItem('users', JSON.stringify(users));
     localStorage.setItem('currentUser', JSON.stringify({ username: u, role: r, displayName: d }));
-    window.location.href = 'index.html';
+    window.location.href = 'main';
     return false;
   }
 </script>

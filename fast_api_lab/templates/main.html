@@ -232,7 +232,7 @@
   </section>
 
   <div class="admin-bar" id="adminBar" style="display:none;">
-    <a href="edit.html">+ Новая публикация</a>
+    <a href="news_music">+ Новая публикация</a>
   </div>
 
   <section class="posts" id="posts"></section>
@@ -246,8 +246,8 @@
     const nav = document.getElementById('nav');
     if (user) {
       nav.innerHTML = `
-        <a href="index.html">Главная</a>
-        <a href="profile.html">Профиль</a>
+        <a href="main">Главная</a>
+        <a href="home">Профиль</a>
         <span class="user-badge">${user.displayName || user.username} · ${user.role === 'admin' ? 'админ' : 'читатель'}</span>
         <a href="#" onclick="logout()">Выйти</a>
       `;
@@ -256,15 +256,15 @@
       }
     } else {
       nav.innerHTML = `
-        <a href="login.html">Войти</a>
-        <a href="register.html">Регистрация</a>
+        <a href="login">Войти</a>
+        <a href="register">Регистрация</a>
       `;
     }
   }
 
   function logout() {
     localStorage.removeItem('currentUser');
-    window.location.href = 'login.html';
+    window.location.href = 'login';
   }
 
   // Посты
