@@ -1,156 +1,105 @@
+<!-- 404.html -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <title>404 — Vinyl Room</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: 'Georgia', serif;
-    background:
-      radial-gradient(circle at 50% 50%, rgba(212,165,116,0.1), transparent 60%),
-      linear-gradient(135deg, #1a0f08 0%, #2d1810 50%, #1a0f08 100%);
+    background: #1a1410;
+    background-image: radial-gradient(circle at 50% 50%, rgba(139, 69, 19, 0.2) 0%, transparent 70%);
+    color: #e8d9b8;
     min-height: 100vh;
-    color: #e8d5b7;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 20px;
-    overflow: hidden;
-  }
-  .container {
     text-align: center;
-    position: relative;
-    z-index: 2;
   }
-  .vinyl {
-    width: 320px;
-    height: 320px;
-    border-radius: 50%;
+  .vinyl-broken {
+    width: 280px;
+    height: 280px;
     margin: 0 auto 40px;
-    background:
-      radial-gradient(circle, #d4a574 10%, transparent 11%),
-      radial-gradient(circle, #2a1810 16%, transparent 17%),
-      repeating-radial-gradient(circle, #0a0604 0px, #0a0604 1px, #1a0f08 1px, #1a0f08 3px);
-    box-shadow:
-      0 0 60px rgba(0,0,0,0.8),
-      inset 0 0 30px rgba(0,0,0,0.5);
+    border-radius: 50%;
+    background: 
+      radial-gradient(circle at center, #1a1410 15%, transparent 16%),
+      radial-gradient(circle at center, #8b4513 16%, transparent 17%),
+      radial-gradient(circle at center, #0a0705 18%, #2a1f15 30%, #1a1410 45%, #2a1f15 60%, #0a0705 75%, #2a1f15 90%);
+    box-shadow: 0 0 60px rgba(139, 0, 0, 0.3), inset 0 0 30px rgba(0,0,0,0.8);
     position: relative;
-    animation: wobble 4s ease-in-out infinite;
+    animation: wobble 3s ease-in-out infinite;
   }
-  .vinyl::before {
+  .vinyl-broken::after {
     content: '';
     position: absolute;
-    top: 50%; left: 50%;
-    width: 100px; height: 100px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #8b5a2b, #d4a574);
-    transform: translate(-50%, -50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .vinyl::after {
-    content: '404';
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 28px;
-    color: #1a0f08;
-    font-weight: bold;
-    letter-spacing: 2px;
-    z-index: 1;
+    top: 20%;
+    left: 30%;
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #8b2020, transparent);
+    transform: rotate(-25deg);
+    box-shadow: 0 0 10px #8b2020;
   }
   @keyframes wobble {
     0%, 100% { transform: rotate(-5deg); }
     50% { transform: rotate(5deg); }
   }
-
-  .tonearm {
-    position: absolute;
-    top: -30px;
-    right: -60px;
-    width: 180px;
-    height: 8px;
-    background: linear-gradient(90deg, #8b7355, #d4a574);
-    transform-origin: right center;
-    transform: rotate(-35deg);
-    border-radius: 4px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-  }
-  .tonearm::after {
-    content: '';
-    position: absolute;
-    right: -10px;
-    top: -10px;
-    width: 28px; height: 28px;
-    background: radial-gradient(circle, #d4a574, #8b5a2b);
-    border-radius: 50%;
-    box-shadow: 0 0 15px rgba(212,165,116,0.5);
-  }
-
   h1 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 48px;
-    color: #d4a574;
-    letter-spacing: 4px;
-    margin-bottom: 15px;
+    font-size: 140px;
+    color: #8b2020;
+    font-style: italic;
+    text-shadow: 4px 4px 10px rgba(0,0,0,0.8);
+    margin-bottom: 10px;
+    letter-spacing: 10px;
   }
-  .sub {
-    font-size: 14px;
-    color: #8b7355;
-    letter-spacing: 3px;
-    text-transform: uppercase;
+  h2 {
+    font-size: 32px;
+    color: #d4a574;
+    font-style: italic;
     margin-bottom: 20px;
   }
   p {
-    color: #c8b090;
-    font-size: 17px;
+    color: #8b6f47;
+    font-size: 18px;
     max-width: 500px;
-    margin: 0 auto 35px;
+    line-height: 1.6;
+    margin-bottom: 40px;
     font-style: italic;
-    line-height: 1.7;
   }
   a {
     display: inline-block;
-    padding: 14px 32px;
-    background: linear-gradient(135deg, #8b5a2b, #d4a574);
-    color: #1a0f08;
+    padding: 14px 40px;
+    background: linear-gradient(145deg, #8b4513, #5c2e0d);
+    color: #e8d9b8;
+    border: 1px solid #d4a574;
+    border-radius: 5px;
     text-decoration: none;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: bold;
     letter-spacing: 3px;
-    text-transform: uppercase;
+    font-size: 15px;
     transition: all 0.3s;
   }
   a:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(212,165,116,0.3);
+    background: linear-gradient(145deg, #a0521a, #6b3610);
+    box-shadow: 0 5px 20px rgba(212, 165, 116, 0.3);
   }
-
-  .scratches {
-    position: fixed;
-    inset: 0;
-    background:
-      repeating-linear-gradient(45deg, transparent 0, transparent 100px, rgba(212,165,116,0.02) 100px, rgba(212,165,116,0.02) 101px);
-    pointer-events: none;
-    z-index: 0;
+  .quote {
+    margin-top: 60px;
+    color: #5c4530;
+    font-style: italic;
+    font-size: 14px;
+    max-width: 400px;
   }
 </style>
 </head>
 <body>
-  <div class="scratches"></div>
-  <div class="container">
-    <div class="vinyl">
-      <div class="tonearm"></div>
-    </div>
-    <h1>Тишина на пластинке</h1>
-    <div class="sub">· error 404 ·</div>
-    <p>Похоже, игла попала на пустую дорожку. Эта страница не существует — возможно, она была удалена или перемещена.</p>
-    <a href="main">Вернуться на главную</a>
-  </div>
+  <div class="vinyl-broken"></div>
+  <h1>404</h1>
+  <h2>Пластинка пропущена</h2>
+  <p>Похоже, игла проигрывателя попала на пустую дорожку. Эта страница не существует — возможно, она была стёрта временем или просто никогда не была записана.</p>
+  <a href="/main">НА ГЛАВНУЮ</a>
+  <p class="quote">«Иногда тишина говорит громче любой музыки»</p>
 </body>
 </html>

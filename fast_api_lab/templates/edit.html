@@ -1,0 +1,227 @@
+<!-- edit.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Редактирование — Vinyl Room</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', serif;
+    background: #1a1410;
+    background-image: radial-gradient(circle at 50% 50%, rgba(139, 69, 19, 0.2) 0%, transparent 70%);
+    color: #e8d9b8;
+    min-height: 100vh;
+  }
+  header {
+    background: #0f0a07;
+    padding: 20px 50px;
+    border-bottom: 1px solid #3d2817;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo { font-size: 28px; color: #d4a574; letter-spacing: 3px; }
+  .logo span { color: #8b4513; font-style: italic; }
+  nav a { color: #e8d9b8; text-decoration: none; margin-left: 25px; }
+  nav a:hover { color: #d4a574; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 50px 20px; }
+  h1 {
+    color: #d4a574;
+    font-style: italic;
+    font-size: 36px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .subtitle {
+    text-align: center;
+    color: #8b6f47;
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+  .form-section {
+    background: linear-gradient(145deg, #2a1f15, #1a1410);
+    border: 1px solid #3d2817;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 40px;
+  }
+  .form-section h2 {
+    color: #d4a574;
+    font-style: italic;
+    margin-bottom: 20px;
+    font-size: 22px;
+    border-bottom: 1px solid #3d2817;
+    padding-bottom: 10px;
+  }
+  label {
+    display: block;
+    color: #b89978;
+    margin-bottom: 6px;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  input, textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: #0f0a07;
+    border: 1px solid #3d2817;
+    border-radius: 5px;
+    color: #e8d9b8;
+    font-family: inherit;
+    font-size: 15px;
+    margin-bottom: 15px;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: #d4a574; }
+  .btn {
+    padding: 12px 25px;
+    background: linear-gradient(145deg, #8b4513, #5c2e0d);
+    color: #e8d9b8;
+    border: 1px solid #d4a574;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn:hover {
+    background: linear-gradient(145deg, #a0521a, #6b3610);
+    box-shadow: 0 5px 20px rgba(212, 165, 116, 0.3);
+  }
+  .btn.danger {
+    background: linear-gradient(145deg, #5c0d0d, #3d0808);
+    border-color: #8b2020;
+  }
+  .btn.danger:hover { background: linear-gradient(145deg, #7a1010, #5c0d0d); }
+  .records-list { display: grid; gap: 15px; }
+  .record-item {
+    background: #0f0a07;
+    border: 1px solid #3d2817;
+    border-radius: 6px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .record-info { flex: 1; }
+  .record-info h3 { color: #d4a574; margin-bottom: 5px; font-size: 17px; }
+  .record-info p { color: #b89978; font-size: 14px; margin-bottom: 3px; }
+  .record-info .year { color: #8b6f47; font-style: italic; font-size: 13px; }
+  .record-actions { display: flex; gap: 10px; }
+  .access-denied {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(145deg, #2a1f15, #1a1410);
+    border: 1px solid #3d2817;
+    border-radius: 10px;
+  }
+  .access-denied h1 { color: #8b2020; font-style: italic; }
+  .access-denied p { color: #8b6f47; font-style: italic; margin: 20px 0 30px; }
+  .access-denied a {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(145deg, #8b4513, #5c2e0d);
+    color: #e8d9b8;
+    border: 1px solid #d4a574;
+    border-radius: 5px;
+    text-decoration: none;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VINYL<span>room</span></div>
+  <nav>
+    <a href="/main">Главная</a>
+    <a href="/profile">Профиль</a>
+    {% if user %}
+      <a href="/logout">Выйти ({{ user.username }})</a>
+    {% else %}
+      <a href="/login">Войти</a>
+    {% endif %}
+  </nav>
+</header>
+
+<div class="container" id="content">
+  {% if not user or user.role != 'admin' %}
+    <div class="access-denied">
+      <h1>Доступ запрещён</h1>
+      <p>Эта страница доступна только администраторам</p>
+      <a href="/profile">← В профиль</a>
+    </div>
+  {% else %}
+    <h1>Редактирование каталога</h1>
+    <p class="subtitle">— управление коллекцией —</p>
+    
+    <div class="form-section">
+      <h2>Добавить новую запись</h2>
+      <form id="addForm">
+        <label>Название</label>
+        <input type="text" id="title" required>
+        <label>Описание</label>
+        <textarea id="desc" required></textarea>
+        <label>Год</label>
+        <input type="text" id="year" required>
+        <button type="submit" class="btn">+ ДОБАВИТЬ</button>
+      </form>
+    </div>
+    
+    <div class="form-section">
+      <h2>Текущие записи (<span id="count">0</span>)</h2>
+      <div class="records-list" id="recordsList"></div>
+    </div>
+
+    <script>
+      let records = [
+        { title: "Pink Floyd — Dark Side of the Moon", desc: "Культовый альбом 1973 года", year: "1973" },
+        { title: "The Beatles — Abbey Road", desc: "Легендарная пластинка", year: "1969" }
+      ];
+      
+      function refreshList() {
+        const list = document.getElementById('recordsList');
+        document.getElementById('count').textContent = records.length;
+        list.innerHTML = '';
+        records.forEach((r, i) => {
+          const item = document.createElement('div');
+          item.className = 'record-item';
+          item.innerHTML = `
+            <div class="record-info">
+              <h3>${r.title}</h3>
+              <p>${r.desc}</p>
+              <div class="year">${r.year}</div>
+            </div>
+            <div class="record-actions">
+              <button class="btn danger" data-idx="${i}">УДАЛИТЬ</button>
+            </div>
+          `;
+          list.appendChild(item);
+        });
+        list.querySelectorAll('.btn.danger').forEach(btn => {
+          btn.addEventListener('click', () => {
+            records.splice(+btn.dataset.idx, 1);
+            refreshList();
+          });
+        });
+      }
+      
+      document.getElementById('addForm').addEventListener('submit', e => {
+        e.preventDefault();
+        records.push({
+          title: document.getElementById('title').value,
+          desc: document.getElementById('desc').value,
+          year: document.getElementById('year').value
+        });
+        e.target.reset();
+        refreshList();
+      });
+      
+      refreshList();
+    </script>
+  {% endif %}
+</div>
+</body>
+</html>
