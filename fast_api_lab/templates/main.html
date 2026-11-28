@@ -117,11 +117,18 @@
     position: relative;
     overflow: hidden;
   }
+  .record-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
   .record-cover::after {
     content: '';
     position: absolute;
     inset: 0;
     background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1), transparent 50%);
+    pointer-events: none;
   }
   .record-card h3 {
     color: #d4a574;
@@ -155,6 +162,9 @@
   <nav>
     <a href="/main">Главная</a>
     <a href="/profile">Профиль</a>
+    {% if user and user.role == 'admin' %}
+      <a href="/edit">Редактировать</a>
+    {% endif %}
     {% if user %}
       <a href="/logout">Выйти ({{ user.username }})</a>
     {% else %}
@@ -171,35 +181,30 @@
 
 <div class="catalog">
   <h2>— Наша коллекция —</h2>
-  <div class="records" id="records"></div>
+  <div class="records">
+    {% for r in info %}
+      <div class="record-card">
+        <div class="record-cover">
+          {% if r.image %}
+            <img src="{{ r.image }}" alt="{{ r.heading }}">
+          {% else %}
+            ♪
+          {% endif %}
+        </div>
+        <h3>{{ r.heading }}</h3>
+        <p>{{ r.text }}</p>
+        <div class="year">{{ r.year }}</div>
+      </div>
+    {% else %}
+      <p style="grid-column: 1 / -1; text-align: center; color: #8b6f47; font-style: italic;">
+        Коллекция пока пуста
+      </p>
+    {% endfor %}
+  </div>
 </div>
 
 <footer>
   © 2026 Vinyl Room · Аналоговое сердце в цифровом мире
 </footer>
-
-<script>
-  const defaultRecords = [
-    { title: "Pink Floyd — Dark Side of the Moon", desc: "Культовый альбом 1973 года, переиздание 180г", year: "1973" },
-    { title: "The Beatles — Abbey Road", desc: "Легендарная пластинка с оригинальным мастерингом", year: "1969" },
-    { title: "Miles Davis — Kind of Blue", desc: "Джазовая классика на тяжёлом виниле", year: "1959" },
-    { title: "Проигрыватель Technics SL-1200", desc: "Легендарный проигрыватель для диджеев", year: "1972" },
-    { title: "Проигрыватель Thorens TD-160", desc: "Швейцарская точность и мягкий звук", year: "1965" },
-    { title: "Led Zeppelin — IV", desc: "Рок-классика в оригинальном прессе", year: "1971" }
-  ];
-  const records = JSON.parse(localStorage.getItem('vinyl_records')) || defaultRecords;
-  const container = document.getElementById('records');
-  records.forEach(r => {
-    const card = document.createElement('div');
-    card.className = 'record-card';
-    card.innerHTML = `
-      <div class="record-cover">♪</div>
-      <h3>${r.title}</h3>
-      <p>${r.desc}</p>
-      <div class="year">${r.year}</div>
-    `;
-    container.appendChild(card);
-  });
-</script>
 </body>
 </html>

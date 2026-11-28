@@ -1,8 +1,9 @@
 <!-- register.html -->
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="mul"> <!-- mul = multiple languages -->
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Регистрация — Vinyl Room</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -14,6 +15,8 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    transition: transform 1.2s ease-in-out;
+    transform-origin: center center;
   }
   header {
     background: #0f0a07;
@@ -25,7 +28,7 @@
   }
   .logo { font-size: 28px; color: #d4a574; letter-spacing: 3px; }
   .logo span { color: #8b4513; font-style: italic; }
-  nav a { color: #e8d9b8; text-decoration: none; margin-left: 25px; }
+  nav a { color: #e8d9b8; text-decoration: none; margin-left: 25px; transition: color 0.3s; }
   nav a:hover { color: #d4a574; }
   .container {
     flex: 1;
@@ -40,7 +43,7 @@
     border-radius: 10px;
     padding: 50px;
     width: 100%;
-    max-width: 450px;
+    max-width: 480px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.6);
   }
   h1 {
@@ -55,6 +58,7 @@
     color: #8b6f47;
     margin-bottom: 30px;
     font-style: italic;
+    min-height: 40px; /* Чтобы не прыгало при смене языков */
   }
   .avatar-upload {
     display: flex;
@@ -76,11 +80,7 @@
     overflow: hidden;
     margin-bottom: 12px;
   }
-  .avatar-preview img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+  .avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
   .file-label {
     display: inline-block;
     padding: 8px 16px;
@@ -91,6 +91,8 @@
     font-size: 13px;
     cursor: pointer;
     transition: background 0.3s;
+    text-align: center;
+    min-height: 36px;
   }
   .file-label:hover { background: rgba(212, 165, 116, 0.1); }
   input[type="file"] { display: none; }
@@ -111,8 +113,22 @@
     font-family: inherit;
     font-size: 15px;
     margin-bottom: 20px;
+    transition: border-color 0.3s;
   }
   input:focus { outline: none; border-color: #d4a574; }
+  input[readonly] {
+    border-style: dashed;
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .pass-hint {
+    font-size: 12px;
+    color: #ff6b6b;
+    margin-top: -15px;
+    margin-bottom: 18px;
+    font-style: italic;
+    min-height: 30px;
+  }
   .role-group { display: flex; gap: 15px; margin-bottom: 20px; }
   .role-option {
     flex: 1;
@@ -131,8 +147,8 @@
     box-shadow: 0 0 20px rgba(212, 165, 116, 0.2);
   }
   .role-option .role-icon { font-size: 28px; margin-bottom: 8px; }
-  .role-option .role-name { color: #d4a574; font-weight: bold; margin-bottom: 4px; }
-  .role-option .role-desc { color: #8b6f47; font-size: 12px; font-style: italic; }
+  .role-option .role-name { color: #d4a574; font-weight: bold; margin-bottom: 4px; min-height: 24px;}
+  .role-option .role-desc { color: #8b6f47; font-size: 12px; font-style: italic; min-height: 30px;}
   button {
     width: 100%;
     padding: 14px;
@@ -154,64 +170,297 @@
   .alt-link { text-align: center; margin-top: 25px; color: #8b6f47; font-style: italic; }
   .alt-link a { color: #d4a574; text-decoration: none; }
   .alt-link a:hover { text-decoration: underline; }
+
+  .captcha-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 7, 5, 0.95);
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+  .captcha-box {
+    background: linear-gradient(145deg, #2a1f15, #1a1410);
+    border: 2px solid #d4a574;
+    border-radius: 10px;
+    padding: 35px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.9);
+  }
+  .captcha-box h3 {
+    color: #d4a574;
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+  .captcha-question {
+    font-size: 18px;
+    color: #e8d9b8;
+    background: #0f0a07;
+    padding: 20px;
+    border: 1px dashed #8b6f47;
+    border-radius: 6px;
+    margin: 15px 0;
+    font-family: 'Courier New', monospace;
+    line-height: 1.6;
+    white-space: pre-line;
+    direction: ltr; /* Формулы всегда слева направо */
+  }
+  .captcha-input {
+    width: 100%;
+    padding: 12px;
+    background: #0f0a07;
+    border: 1px solid #3d2817;
+    border-radius: 5px;
+    color: #e8d9b8;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .captcha-input:focus { outline: none; border-color: #d4a574; }
 </style>
 </head>
 <body>
 <header>
   <div class="logo">VINYL<span>room</span></div>
   <nav>
-    <a href="/main">Главная</a>
-    <a href="/profile">Профиль</a>
+    <a href="/main" class="babel-text" data-key="main_nav">Главная</a>
+    <a href="/profile" class="babel-text" data-key="profile_nav">Профиль</a>
     {% if user %}
-      <a href="/logout">Выйти ({{ user.username }})</a>
+      <a href="/logout" class="babel-text" data-key="logout_nav">Выйти ({{ user.username }})</a>
     {% else %}
-      <a href="/login">Войти</a>
+      <a href="/login" class="babel-text" data-key="login_nav">Войти</a>
     {% endif %}
   </nav>
 </header>
 
 <div class="container">
   <div class="form-box">
-    <h1>Регистрация</h1>
-    <p class="subtitle">— присоединяйтесь к коллекционерам —</p>
-    <form method="post" action="/register" enctype="multipart/form-data" id="regForm">
+    <h1 class="babel-text" data-key="title">Регистрация</h1>
+    <p class="subtitle babel-text" data-key="subtitle">— присоединяйтесь к коллекционерам —</p>
+    <form method="post" action="/register" enctype="multipart/form-data" id="regForm" novalidate>
       
       <div class="avatar-upload">
         <div class="avatar-preview" id="avatarPreview">🎵</div>
-        <label for="avatarInput" class="file-label">📷 Выбрать фото профиля</label>
+        <label for="avatarInput" class="file-label babel-text" data-key="avatar_label">📷 Выбрать фото профиля</label>
         <input type="file" name="avatar" id="avatarInput" accept="image/*">
       </div>
 
-      <label>Имя пользователя</label>
-      <input type="text" name="username" id="username" required>
-      <label>Email</label>
-      <input type="email" name="email" id="email" required>
-      <label>Пароль</label>
-      <input type="password" name="password" id="password" required minlength="4">
+      <label class="babel-text" data-key="username_label">Имя пользователя</label>
+      <input type="text" name="username" id="username" class="captcha-locked" placeholder="Нажмите для капчи" readonly required>
+      
+      <label class="babel-text" data-key="email_label">Email</label>
+      <input type="email" name="mail" id="email" class="captcha-locked" placeholder="Нажмите для капчи" readonly required>
+      
+      <label class="babel-text" data-key="password_label">Пароль</label>
+      <input type="password" name="password" id="password" class="captcha-locked" placeholder="Нажмите для капчи" readonly required>
+      <div class="pass-hint babel-text" data-key="pass_hint">⚠️ Минимум 32 символа, НИ ОДИН символ не должен повторяться!</div>
       
       <input type="hidden" name="role" id="roleInput" value="reader">
       
-      <label>Ваша роль</label>
+      <label class="babel-text" data-key="role_label">Ваша роль</label>
       <div class="role-group">
         <div class="role-option active" data-role="reader">
           <div class="role-icon">🎵</div>
-          <div class="role-name">Читатель</div>
-          <div class="role-desc">Слушать и коллекционировать</div>
+          <div class="role-name babel-text" data-key="reader">Читатель</div>
+          <div class="role-desc babel-text" data-key="reader_desc">Слушать и коллекционировать</div>
         </div>
         <div class="role-option" data-role="admin">
           <div class="role-icon">🎛</div>
-          <div class="role-name">Админ</div>
-          <div class="role-desc">Управлять каталогом</div>
+          <div class="role-name babel-text" data-key="admin">Админ</div>
+          <div class="role-desc babel-text" data-key="admin_desc">Управлять каталогом</div>
         </div>
       </div>
       
-      <button type="submit">СОЗДАТЬ АККАУНТ</button>
+      <button type="submit" class="babel-text" data-key="submit_btn">СОЗДАТЬ АККАУНТ</button>
     </form>
-    <p class="alt-link">Уже есть аккаунт? <a href="/login">Войти</a></p>
+    <p class="alt-link">
+      <span class="babel-text" data-key="alt_link">Уже есть аккаунт?</span> 
+      <a href="/login" class="babel-text" data-key="alt_link_login">Войти</a>
+    </p>
+  </div>
+</div>
+
+<div class="captcha-overlay" id="captchaOverlay">
+  <div class="captcha-box">
+    <h3 class="babel-text" data-key="captcha_title">Университетская капча</h3>
+    <p class="babel-text" data-key="captcha_desc" style="font-size: 13px; color: #b89978;">Решите задачу, чтобы разблокировать поле:</p>
+    <div class="captcha-question" id="captchaQuestion"></div>
+    <input type="text" id="captchaAnswer" class="captcha-input" placeholder="?" autocomplete="off">
+    <button type="button" id="captchaVerifyBtn" class="babel-text" data-key="captcha_btn">ПРИНЯТЬ ОТВЕТ</button>
   </div>
 </div>
 
 <script>
+  // === ЭФФЕКТ "ВАВИЛОНСКАЯ БАШНЯ" (10 языков до букв) ===
+  const babelDict = {
+    "title": ["Регистрация", "Registration", "Εγγραφή", "注册", "登録", "등록", "تسجيل", "पंजीकरण", "הרשמה", "การลงทะเบียน"],
+    "main_nav": ["Главная", "Main", "Κεντρική", "主页", "メイン", "메인", "الرئيسية", "मुख्य", "ראשי", "หน้าหลัก"],
+    "profile_nav": ["Профиль", "Profile", "Προφίλ", "个人资料", "プロフィール", "프로필", "الملف الشخصي", "प्रोफाइल", "פרופיל", "โปรไฟล์"],
+    "login_nav": ["Войти", "Login", "Σύνδεση", "登录", "ログイン", "로그인", "تسجيل الدخول", "लॉग इन", "התחברות", "เข้าสู่ระบบ"],
+    "logout_nav": ["Выйти", "Logout", "Έξοδος", "退出", "ログアウト", "로그아웃", "تسجيل الخروج", "लॉग आउट", "התנתקות", "ออกจากระบบ"],
+    "subtitle": ["— присоединяйтесь к коллекционерам —", "— join the collectors —", "— ενωθείτε με τους συλλέκτες —", "— 加入收藏家 —", "— コレクターに参加 —", "— 수집가에 합류하십시오 —", "— انضم إلى الجامعين —", "— संग्राहकों में शामिल हों —", "— הצטרפו לאספנים —", "— ร่วมเป็นนักสะสม —"],
+    "avatar_label": ["📷 Выбрать фото", "📷 Choose photo", "📷 Επιλέξτε φωτο", "📷 选择头像", "📷 写真を選択", "📷 사진 선택", "📷 اختر صورة", "📷 फ़ोटो चुनें", "📷 בחר תמונה", "📷 เลือกรูป"],
+    "username_label": ["Имя пользователя", "Username", "Όνομα χρήστη", "用户名", "ユーザー名", "사용자 이름", "اسم المستخدم", "उपयोगकर्ता नाम", "שם משתמש", "ชื่อผู้ใช้"],
+    "email_label": ["Email", "Email", "Email", "电子邮件", "メール", "이메일", "البريد الإلكتروني", "ईमेल", "אימייל", "อีเมล"],
+    "password_label": ["Пароль", "Password", "Κωδικός", "密码", "パスワード", "비밀번호", "كلمة المرور", "पासवर्ड", "סיסמה", "รหัสผ่าน"],
+    "pass_hint": ["⚠️ Мин. 32 символа, без повторов!", "⚠️ Min 32 chars, no repeats!", "⚠️ 32+ χαρακτήρες, χωρίς επαναλήψεις!", "⚠️ 至少32字符，无重复！", "⚠️ 32文字以上、重複禁止！", "⚠️ 최소 32자, 중복 불가!", "⚠️ 32 حرفاً، بدون تكرار!", "⚠️ 32 अक्षर, कोई पुनरावृत्ति नहीं!", "⚠️ 32 תווים, ללא חזרות!", "⚠️ 32+ ตัวอักษร ห้ามซ้ำ!"],
+    "role_label": ["Ваша роль", "Your role", "Ο ρόλος σας", "您的角色", "あなたの役割", "당신의 역할", "دورك", "आपकी भूमिका", "התפקיד שלך", "บทบาทของคุณ"],
+    "reader": ["Читатель", "Reader", "Αναγνώστης", "读者", "読者", "독자", "قارئ", "पाठक", "קורא", "ผู้อ่าน"],
+    "reader_desc": ["Слушать и коллекционировать", "Listen and collect", "Ακούστε και συλλέξτε", "聆听与收藏", "聴いて収集する", "듣고 수집하기", "استمع واجمع", "सुनें और एकत्र करें", "האזן ואסוף", "ฟังและสะสม"],
+    "admin": ["Админ", "Admin", "Διαχειριστής", "管理员", "管理者", "관리자", "مسؤول", "व्यवस्थापक", "מנהל", "ผู้ดูแลระบบ"],
+    "admin_desc": ["Управлять каталогом", "Manage catalog", "Διαχειριστείτε τον κατάλογο", "管理目录", "カタログを管理", "카탈로그 관리", "إدارة الكتالوج", "कैटलॉग प्रबंधित करें", "נהל קטלוג", "จัดการแคตตาล็อก"],
+    "submit_btn": ["СОЗДАТЬ АККАУНТ", "CREATE ACCOUNT", "ΔΗΜΙΟΥΡΓΊΑ ΛΟΓΑΡΙΑΣΜΟΎ", "创建账户", "アカウント作成", "계정 생성", "إنشاء حساب", "खाता बनाएं", "צור חשבון", "สร้างบัญชี"],
+    "alt_link": ["Уже есть аккаунт?", "Already have an account?", "Έχετε ήδη λογαριασμό;", "已有账户？", "すでにアカウントがありますか？", "이미 계정이 있으신가요?", "هل لديك حساب؟", "क्या आपके पास खाता है?", "כבר יש לך חשבון?", "มีบัญชีอยู่แล้ว?"],
+    "alt_link_login": ["Войти", "Login", "Συνδεθείτε", "登录", "ログイン", "로그인", "تسجيل الدخول", "लॉग इन", "התחברות", "เข้าสู่ระบบ"],
+    "captcha_title": ["Университетская капча", "University captcha", "Πανεπιστημική επαλήθευση", "大学验证码", "大学キャプチャ", "대학 캡차", "تحقق جامعي", "विश्वविद्यालय कैप्चा", "קאפצ'ה אוניברסיטאית", "แคปชามหาวิทยาลัย"],
+    "captcha_desc": ["Решите задачу для разблокировки:", "Solve to unlock the field:", "Λύστε το πρόβλημα για ξεκλείδωμα:", "解决问题以解锁字段：", "ロック解除のために解決:", "필드 잠금 해제를 위해 해결:", "حل المشكلة لفتح الحقل:", "अनलॉक करने के लिए हल करें:", "פתור כדי לבטל נעילה:", "แก้ปัญหาเพื่อปลดล็อก:"],
+    "captcha_btn": ["ПРИНЯТЬ ОТВЕТ", "ACCEPT ANSWER", "ΑΠΟΔΟΧΉ ΑΠΑΝΤΗΣΗΣ", "接受答案", "回答を承認", "답변 수락", "قبول الإجابة", "उत्तर स्वीकार करें", "קבל תשובה", "ยอมรับคำตอบ"]
+  };
+
+  // Функция, которая применяет случайный язык и добавляет эффект хаоса при наведении
+  function initBabelEffect() {
+    document.querySelectorAll('.babel-text').forEach(el => {
+      const key = el.getAttribute('data-key');
+      if (!key || !babelDict[key]) return;
+
+      // 1. Случайный язык при загрузке
+      const setRandomLang = () => {
+        el.textContent = babelDict[key][Math.floor(Math.random() * babelDict[key].length)];
+      };
+      setRandomLang();
+
+      // 2. Эффект "до букв": при наведении текст бешено мелькает всеми 10 языками
+      el.addEventListener('mouseenter', () => {
+        let cycles = 0;
+        const interval = setInterval(() => {
+          setRandomLang();
+          cycles++;
+          if (cycles > 8) clearInterval(interval); // Останавливается на случайном языке
+        }, 80);
+      });
+    });
+  }
+  
+  initBabelEffect();
+
+  // === ОСНОВНАЯ ЛОГИКА ФОРМЫ И КАПЧИ ===
+  let activeInput = null;
+  let currentProblem = null; // КРИТИЧЕСКИ ВАЖНО: хранит текущую задачу
+
+  const overlay = document.getElementById('captchaOverlay');
+  const questionEl = document.getElementById('captchaQuestion');
+  const answerInput = document.getElementById('captchaAnswer');
+  const regForm = document.getElementById('regForm');
+
+  // База задач (оставлена читаемой, чтобы CTF был проходимым)
+  const problems = [
+    {
+      type: 'derivative',
+      question: 'Найдите производную:\nd/dx (x³ + 2x² - 5x + 3)\n\nОтвет: ax²+bx+c',
+      validate: (userAns) => userAns.replace(/\s/g, '') === '3x^2+4x-5'
+    },
+    {
+      type: 'integral',
+      question: 'Вычислите интеграл:\n∫(2x + 3)dx\n\nОтвет: ax²+bx+C',
+      validate: (userAns) => userAns.replace(/\s/g, '') === 'x^2+3x+C'
+    },
+    {
+      type: 'limit',
+      question: 'Найдите предел:\nlim(x→0) [sin(3x)/x]\n\nОтвет: число',
+      validate: (userAns) => userAns.trim() === '3'
+    },
+    {
+      type: 'matrix',
+      question: 'Определитель матрицы 2x2:\n| 2  3 |\n| 1  4 |\n\nОтвет: число',
+      validate: (userAns) => userAns.trim() === '5'
+    },
+    {
+      type: 'equation',
+      question: 'Решите уравнение:\nx² - 5x + 6 = 0\n\nОтвет: x1,x2 (по возрастанию)',
+      validate: (userAns) => userAns.replace(/\s/g, '') === '2,3'
+    },
+    {
+      type: 'trigonometry',
+      question: 'Вычислите:\nsin(π/6) + cos(π/3)\n\nОтвет: число',
+      validate: (userAns) => parseFloat(userAns) === 1
+    }
+  ];
+
+  function generateCaptcha() {
+    currentProblem = problems[Math.floor(Math.random() * problems.length)];
+    questionEl.textContent = currentProblem.question;
+  }
+
+  function resetAllForm(message) {
+    alert(message);
+    regForm.reset();
+    document.getElementById('avatarPreview').innerHTML = '🎵';
+    document.body.style.transform = 'rotate(0deg)'; // Сброс поворота
+    
+    document.querySelectorAll('.captcha-locked').forEach(inp => {
+      inp.setAttribute('readonly', true);
+      inp.placeholder = 'Нажмите для капчи';
+    });
+    
+    document.querySelectorAll('.role-option').forEach(o => o.classList.remove('active'));
+    document.querySelector('.role-option[data-role="reader"]').classList.add('active');
+    document.getElementById('roleInput').value = 'reader';
+    
+    overlay.style.display = 'none';
+  }
+
+  document.querySelectorAll('.captcha-locked').forEach(input => {
+    input.addEventListener('click', () => {
+      if (input.hasAttribute('readonly')) {
+        activeInput = input;
+        generateCaptcha();
+        answerInput.value = '';
+        overlay.style.display = 'flex';
+        setTimeout(() => answerInput.focus(), 100);
+      }
+    });
+  });
+
+  // ИСПРАВЛЕННАЯ ПРОВЕРКА: использует СОХРАНЁННУЮ задачу (currentProblem)
+  function verifyCaptcha() {
+    const userVal = answerInput.value.trim();
+    
+    if (!currentProblem) {
+      resetAllForm('Ошибка системы. Начните заново.');
+      return;
+    }
+
+    if (currentProblem.validate(userVal)) {
+      // УСПЕХ: Случайный поворот экрана на 0-360 градусов
+      const randomAngle = Math.floor(Math.random() * 360);
+      document.body.style.transform = `rotate(${randomAngle}deg)`;
+      
+      if (activeInput) {
+        activeInput.removeAttribute('readonly');
+        activeInput.placeholder = '';
+        overlay.style.display = 'none';
+        activeInput.focus();
+      }
+    } else {
+      // ПРОВАЛ: Полный сброс
+      resetAllForm('Неверный ответ! Вся форма сброшена, начинайте заново.');
+    }
+  }
+
+  document.getElementById('captchaVerifyBtn').addEventListener('click', verifyCaptcha);
+  
+  // Поддержка клавиши Enter в поле капчи
+  answerInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      verifyCaptcha();
+    }
+  });
+
+  // Выбор роли
   const roleInput = document.getElementById('roleInput');
   document.querySelectorAll('.role-option').forEach(opt => {
     opt.addEventListener('click', () => {
@@ -221,7 +470,7 @@
     });
   });
 
-  // Предпросмотр выбранного фото
+  // Предпросмотр фото
   document.getElementById('avatarInput').addEventListener('change', e => {
     const file = e.target.files[0];
     if (file) {
@@ -230,6 +479,32 @@
         document.getElementById('avatarPreview').innerHTML = `<img src="${ev.target.result}" alt="Аватар">`;
       };
       reader.readAsDataURL(file);
+    }
+  });
+
+  // Валидация при отправке (32 уникальных символа)
+  regForm.addEventListener('submit', e => {
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (!username || !email || !password) {
+      e.preventDefault();
+      resetAllForm('Ошибка! Все поля должны быть разблокированы и заполнены.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      e.preventDefault();
+      resetAllForm('Ошибка! Некорректный формат Email. Начинайте заново.');
+      return;
+    }
+
+    const uniqueChars = new Set(password);
+    if (password.length < 32 || uniqueChars.size !== password.length) {
+      e.preventDefault();
+      resetAllForm('Ошибка! Пароль должен содержать минимум 32 символа, и НИ ОДИН символ не должен повторяться. Вся форма сброшена!');
+      return;
     }
   });
 </script>

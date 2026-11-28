@@ -61,7 +61,7 @@
     font-size: 14px;
     letter-spacing: 1px;
   }
-  input, textarea {
+  input[type="text"], textarea {
     width: 100%;
     padding: 12px 15px;
     background: #0f0a07;
@@ -71,6 +71,18 @@
     font-family: inherit;
     font-size: 15px;
     margin-bottom: 15px;
+  }
+  input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    background: #0f0a07;
+    border: 1px dashed #8b6f47;
+    border-radius: 5px;
+    color: #b89978;
+    font-family: inherit;
+    font-size: 14px;
+    margin-bottom: 15px;
+    cursor: pointer;
   }
   textarea { min-height: 80px; resize: vertical; }
   input:focus, textarea:focus { outline: none; border-color: #d4a574; }
@@ -102,15 +114,46 @@
     border-radius: 6px;
     padding: 20px;
     display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .record-view {
+    display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
+  }
+  .record-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+  }
+  .cover-thumb {
+    width: 72px;
+    height: 72px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #8b4513, #3d2817);
+    border: 1px solid #d4a574;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #d4a574;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .cover-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .record-info { flex: 1; }
   .record-info h3 { color: #d4a574; margin-bottom: 5px; font-size: 17px; }
   .record-info p { color: #b89978; font-size: 14px; margin-bottom: 3px; }
   .record-info .year { color: #8b6f47; font-style: italic; font-size: 13px; }
   .record-actions { display: flex; gap: 10px; }
+  .edit-form { display: none; margin-top: 5px; }
   .access-denied {
     text-align: center;
     padding: 80px 20px;
@@ -159,67 +202,76 @@
     
     <div class="form-section">
       <h2>Добавить новую запись</h2>
-      <form id="addForm">
+      <form action="/edit/add" method="post" enctype="multipart/form-data">
         <label>Название</label>
-        <input type="text" id="title" required>
+        <input type="text" name="Heading" required>
         <label>Описание</label>
-        <textarea id="desc" required></textarea>
+        <textarea name="text" required></textarea>
         <label>Год</label>
-        <input type="text" id="year" required>
+        <input type="text" name="year" required>
+        <label>Обложка пластинки</label>
+        <input type="file" name="cover" accept="image/*">
         <button type="submit" class="btn">+ ДОБАВИТЬ</button>
       </form>
     </div>
     
     <div class="form-section">
-      <h2>Текущие записи (<span id="count">0</span>)</h2>
-      <div class="records-list" id="recordsList"></div>
+      <h2>Текущие записи ({{ info|length }})</h2>
+      <div class="records-list">
+        {% for r in info %}
+          <div class="record-item">
+            <div class="record-view" id="view-{{ loop.index0 }}">
+              <div class="record-left">
+                <div class="cover-thumb">
+                  {% if r.image %}
+                    <img src="{{ r.image }}" alt="{{ r.heading }}">
+                  {% else %}
+                    ♪
+                  {% endif %}
+                </div>
+                <div class="record-info">
+                  <h3>{{ r.heading }}</h3>
+                  <p>{{ r.text }}</p>
+                  <div class="year">{{ r.year }}</div>
+                </div>
+              </div>
+              <div class="record-actions">
+                <button type="button" class="btn" onclick="toggleEdit({{ loop.index0 }})">ИЗМЕНИТЬ</button>
+                <form action="/edit/delete/{{ loop.index0 }}" method="post" style="margin: 0;">
+                  <button type="submit" class="btn danger">УДАЛИТЬ</button>
+                </form>
+              </div>
+            </div>
+
+            <form class="edit-form" id="edit-{{ loop.index0 }}" action="/edit/update/{{ loop.index0 }}" method="post" enctype="multipart/form-data">
+              <label>Название</label>
+              <input type="text" name="Heading" value="{{ r.heading }}" required>
+              <label>Описание</label>
+              <textarea name="text" required>{{ r.text }}</textarea>
+              <label>Год</label>
+              <input type="text" name="year" value="{{ r.year }}" required>
+              <label>Новая обложка (оставьте пустым, чтобы сохранить текущую)</label>
+              <input type="file" name="cover" accept="image/*">
+              <div class="record-actions">
+                <button type="submit" class="btn">СОХРАНИТЬ</button>
+                <button type="button" class="btn danger" onclick="toggleEdit({{ loop.index0 }})">ОТМЕНА</button>
+              </div>
+            </form>
+          </div>
+        {% else %}
+          <p class="subtitle" style="margin-bottom: 0;">Каталог пока пуст</p>
+        {% endfor %}
+      </div>
     </div>
 
     <script>
-      let records = [
-        { title: "Pink Floyd — Dark Side of the Moon", desc: "Культовый альбом 1973 года", year: "1973" },
-        { title: "The Beatles — Abbey Road", desc: "Легендарная пластинка", year: "1969" }
-      ];
-      
-      function refreshList() {
-        const list = document.getElementById('recordsList');
-        document.getElementById('count').textContent = records.length;
-        list.innerHTML = '';
-        records.forEach((r, i) => {
-          const item = document.createElement('div');
-          item.className = 'record-item';
-          item.innerHTML = `
-            <div class="record-info">
-              <h3>${r.title}</h3>
-              <p>${r.desc}</p>
-              <div class="year">${r.year}</div>
-            </div>
-            <div class="record-actions">
-              <button class="btn danger" data-idx="${i}">УДАЛИТЬ</button>
-            </div>
-          `;
-          list.appendChild(item);
-        });
-        list.querySelectorAll('.btn.danger').forEach(btn => {
-          btn.addEventListener('click', () => {
-            records.splice(+btn.dataset.idx, 1);
-            refreshList();
-          });
-        });
+      function toggleEdit(idx) {
+        const viewBlock = document.getElementById('view-' + idx);
+        const editBlock = document.getElementById('edit-' + idx);
+        const isEditing = editBlock.style.display === 'block';
+        viewBlock.style.display = isEditing ? 'flex' : 'none';
+        editBlock.style.display = isEditing ? 'none' : 'block';
       }
-      
-      document.getElementById('addForm').addEventListener('submit', e => {
-        e.preventDefault();
-        records.push({
-          title: document.getElementById('title').value,
-          desc: document.getElementById('desc').value,
-          year: document.getElementById('year').value
-        });
-        e.target.reset();
-        refreshList();
-      });
-      
-      refreshList();
     </script>
   {% endif %}
 </div>
