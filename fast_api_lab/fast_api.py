@@ -30,10 +30,12 @@ def hash_password(password):
     return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
 def log(page, make, username = 'Гость'):
+    time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
     with open('logs.csv', mode='a', newline='', encoding='utf-8') as file:
         writer = csv.DictWriter(file, fieldnames=['time', 'username', 'page', 'make'])
         writer.writerow({
-            'time': datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            'time': time,
             'username': username,
             'page': page,
             'make': make
